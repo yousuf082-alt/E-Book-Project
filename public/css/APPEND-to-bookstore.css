@@ -1,0 +1,77 @@
+
+/* =====================================================================
+   UPDATE: consistent rounded corners, sign-in benefits, memberships,
+   red clickable catalogue images.   >>> Paste at the very END of bookstore.css <<<
+   ===================================================================== */
+
+:root {
+    --radius: 12px;          /* one radius for the whole site */
+    --radius-card: var(--radius);
+}
+
+/* ---- 1. Consistent border-radius ---- */
+.btn, .btn-ink, .btn-brick, .btn-line,
+.form-control, .form-select, .input-group-text,
+.icon-btn, .qty, .chip, .bdg, .cloth-chip, .swatch, .r-count, .fmt-opt span,
+.search-wrap input, .shelf-dd-btn, .shelf-dd-menu, .shelf-dd-item,
+.panel, .lock-panel, .lock-ic, .auth-panel, .wide-panel,
+.book-row, .book-card, .book-cover-wrapper, .book-cover-img, .cover, .cover img,
+.toast-mg, .form-err, .order-success, .track-box,
+.aside-block, .contact-aside, .admin-login-card, .stat, .user-chip, .avatar,
+.navbar-toggler, .dropdown-menu, .alert, .table-responsive,
+.lp-hero, .lp-strip, .lp-card, .lp-card-ic, .lp-plan, .lp-return-box, .lp-cta,
+.photo, .photo img, .auth-benefits, .lp-tag {
+    border-radius: var(--radius);
+}
+.form-check-input { border-radius: 6px; }          /* checkboxes stay small */
+.form-check-input[type="radio"] { border-radius: 50%; }
+.cover, .book-row, .table-responsive, .panel, .lock-panel { overflow: hidden; }
+.book-cover-img { border-radius: var(--radius) var(--radius) 0 0; }
+
+/* ---- 2. Sign-in page benefits box ---- */
+.auth-benefits {
+    background: #fff; border: 1px solid var(--line);
+    padding: 1rem 1.15rem; margin-bottom: 1.25rem;
+    font-size: .92rem; line-height: 1.55;
+}
+.auth-benefits strong { display: block; font-size: 1rem; margin-bottom: .25rem; }
+.auth-benefits p { margin: 0 0 .5rem; color: var(--ink-2); }
+.auth-benefits ul { margin: 0 0 .6rem; padding-left: 1.1rem; }
+.auth-benefits a { font-weight: 700; text-decoration: none; }
+.auth-benefits a:hover { text-decoration: underline; }
+
+/* ---- 3. Membership tiers ---- */
+.lp-plan h3 { margin-bottom: .1rem; }
+.lp-price small { font-size: .9rem; font-weight: 400; color: var(--ink-2); }
+.lp-sub { color: var(--ink-2); font-size: .92rem; margin: .15rem 0 .9rem; }
+.lp-block-title {
+    font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--brick); margin: .6rem 0 .25rem;
+}
+.lp-plan ul { padding-left: 1.1rem; margin-bottom: .6rem; }
+.lp-plan .lp-reqs li::marker { color: var(--brick); }
+.lp-tag-alt { background: var(--ink); }
+.lp-plan .btn.mt-auto { margin-top: auto !important; }
+.lp-plan .lp-reqs { margin-bottom: 1.1rem; }
+
+/* ---- 4. Catalogue images: sharper, red border, clickable ---- */
+.photo-link { display: block; text-decoration: none; }
+.photo.photo-red {
+    border: 3px solid #d62828;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(214, 40, 40, .18);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.photo.photo-red img {
+    image-rendering: -webkit-optimize-contrast;
+    transform: translateZ(0);
+    transition: transform .4s var(--ease);
+}
+.photo-link:hover .photo.photo-red,
+.photo-link:focus-visible .photo.photo-red {
+    transform: translateY(-3px);
+    border-color: #b01e1e;
+    box-shadow: 0 16px 32px rgba(214, 40, 40, .3);
+}
+.photo-link:hover .photo.photo-red img { transform: scale(1.04); }
+.photo-link:focus-visible { outline: 0; }
